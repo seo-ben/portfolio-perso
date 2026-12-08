@@ -13,6 +13,78 @@ export const JOURNAL_CATEGORIES = [
 
 export const journalArticles = [
   {
+    slug: 'mon-histoire-de-la-chimie-a-lead-technique-informatique',
+    category: 'parcours',
+    categoryLabel: 'Parcours',
+    date: '2026',
+    readTime: '5 min',
+    title: 'Mon histoire : de la chimie à Lead Technique, comment l’informatique est devenue ma vocation',
+    excerpt:
+      'Du dépannage de téléphones au lycée à la chimie à l’Université de Lomé, puis à FORMATEC et au pilotage de plateformes comme SAMRE, FlyPoints et ZOO : retour sur mon parcours et ma vision.',
+    cover: '/images/bernard-executive.jpg',
+    coverPosition: 'center 20%',
+    inlinePhotos: [
+      {
+        src: '/images/galerie/equipe-dev-2.jpg',
+        alt: 'Travail collaboratif et supervision technique',
+        position: 'center 18%',
+      },
+      {
+        src: '/images/galerie/soutenance-diplome.jpg',
+        alt: 'Remise du diplôme à l’Université FORMATEC',
+        position: 'center 18%',
+      },
+    ],
+    lead:
+      'Je suis Sewoda Komlan Bernard. Rien ne me prédestinait au départ à devenir ingénieur logiciel et Lead Technique — si ce n’est une curiosité insatiable pour tout ce qui touche à la technologie et l’envie de résoudre des problèmes concrets.',
+    sections: [
+      {
+        heading: 'Les débuts : le réflexe de résoudre chaque problème tech',
+        paragraphs: [
+          'Déjà au lycée, avant même d’envisager des études d’informatique, j’avais ce goût particulier pour la technique. Dès qu’un proche avait un souci avec son téléphone ou un appareil, je prenais le temps de fouiller, comprendre et trouver la solution rapidement.',
+          'Après mon Baccalauréat série scientifique au Togo, j’ai naturellement rejoint le campus universitaire. À ce moment-là, je me suis orienté vers la chimie à l’Université de Lomé, fasciné par la compréhension des corps, de leurs interactions et du fonctionnement du corps humain.',
+        ],
+      },
+      {
+        heading: 'Le déclic du code et le courage de me réorienter',
+        paragraphs: [
+          'En première année de chimie, j’ai validé plusieurs crédits, mais je sentais au fond de moi que ce n’était pas ma véritable voie. En parallèle, j’avais un petit ordinateur sur lequel je bricolais sans cesse, et un grand frère qui m’initiait aux bases du web — HTML et CSS.',
+          'Découvrir que l’on pouvait créer des interfaces de ses propres mains et les rendre accessibles à tous a été une révélation. J’en ai parlé à mon oncle — un grand homme qui m’a soutenu tout au long de mon cursus scolaire — pour lui expliquer que je voulais repartir à zéro en informatique. Avec son appui, j’ai intégré la première année d’informatique à l’Université FORMATEC.',
+        ],
+      },
+      {
+        heading: 'Comprendre en profondeur — et rêver d’une agriculture transformée par la tech',
+        paragraphs: [
+          'À l’Université FORMATEC, mon objectif n’a jamais été simplement de valider des matières. Je voulais comprendre l’architecture complète d’Internet, le fonctionnement réel des systèmes et les défis concrets rencontrés sur le terrain.',
+          'Depuis ma première année, une grande vision m’anime tout particulièrement : la transformation du monde agricole par l’informatique et la robotique. J’imagine un avenir où des systèmes intelligents et des robots préparent le sol, sèment, surveillent la croissance des cultures, gèrent l’irrigation et les apports nutritifs, puis assurent la récolte, le conditionnement et la mise en valeur commerciale des produits. C’est un projet que je garde précieusement à cœur pour demain.',
+        ],
+      },
+      {
+        heading: 'VOLONTEUNIVERSITY : tout un établissement sur un serveur',
+        paragraphs: [
+          'Dès ma deuxième année, je me demandais pourquoi les étudiants n’avaient pas accès à leurs cours, documents, examens et diplômes directement en ligne. C’est à cette période que M. ADATE Kokou — professeur et futur membre de mon jury — m’a approché avec une idée qui rejoignait exactement mes réflexions.',
+          'Je me suis lancé à fond pour bâtir une plateforme complète et robuste — véritable établissement numérique hébergé sur un serveur — qui est devenue mon sujet de soutenance :',
+        ],
+        bullets: [
+          'Accès aux cours en ligne et échanges directs avec les enseignants.',
+          'Passage d’examens en ligne avec consultation immédiate des notes.',
+          'Téléchargement des relevés de notes, attestations et diplômes directement depuis la plateforme.',
+        ],
+      },
+      {
+        heading: 'Aujourd’hui chez SAMRE : superviser, transmettre et bâtir',
+        paragraphs: [
+          'Aujourd’hui, au sein de SAMRE, je travaille et supervise plusieurs systèmes d’envergure : la plateforme SAMRE elle-même (stages, emplois et événements), FlyPoints pour le paiement sécurisé de billets d’avion en ligne, ainsi que ZOO pour le financement de projets.',
+          'FlyPoints et ZOO ont notamment été développés avec des stagiaires que j’ai encadrés de près, en gardant un œil exigeant sur l’architecture et la qualité de bout en bout, en étroite collaboration avec le responsable du département, M. Laurent Manwaba, consultant en révolution informatique. D’autres projets ambitieux sont déjà en préparation.',
+        ],
+      },
+    ],
+    callout:
+      'L’informatique est ce qui va révolutionner le monde — mais comment y parvenir si on ne se donne pas à fond ? C’est cette conviction qui guide chacun de mes projets.',
+    whatsappPrompt:
+      "Bonjour Bernard, je viens de lire votre histoire sur votre Journal et j'aimerais échanger avec vous.",
+  },
+  {
     slug: 'deploiement-pos-glace-royale-foire-togo-2000-cetef',
     category: 'terrain',
     categoryLabel: 'Sur le terrain',
