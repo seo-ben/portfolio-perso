@@ -1,0 +1,309 @@
+/* ==========================================================================
+   GALLERY PAGE - PURE UNIFIED BENTO PHOTO COLLAGE
+   ========================================================================== */
+
+.gallery-bento-page {
+  min-height: calc(100vh - 72px);
+  background: var(--bg-primary);
+}
+
+.gallery-bento-section {
+  padding: 48px 0 84px;
+}
+
+/* --------------------------------------------------------------------------
+   DUO BENTO LAYOUT (Exactement comme la maquette)
+   -------------------------------------------------------------------------- */
+.bento-duo-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 185px;
+  gap: 16px;
+}
+
+/* Tile spans matching the exact mockup geometry */
+.bento-wide-3 {
+  grid-column: span 3;
+  grid-row: span 1;
+}
+
+.bento-wide-2 {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.bento-square {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.bento-tall-2 {
+  grid-column: span 1;
+  grid-row: span 2;
+}
+
+/* --------------------------------------------------------------------------
+   BENTO TILES
+   -------------------------------------------------------------------------- */
+.bento-tile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  display: block;
+  padding: 0;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.bento-tile.has-photo {
+  background: #0f172a;
+  box-shadow: var(--shadow-md);
+}
+
+.bento-tile.has-photo:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl);
+}
+
+.bento-tile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-tile.has-photo:hover .bento-tile-img {
+  transform: scale(1.04);
+}
+
+.bento-zoom-icon {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.bento-tile.has-photo:hover .bento-zoom-icon,
+.bento-tile.has-photo:focus-visible .bento-zoom-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.bento-video-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 77, 21, 0.92);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+
+.bento-extra-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.bento-extra-tile {
+  height: 240px;
+}
+
+.bento-trio-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.bento-trio-tile {
+  height: 290px;
+}
+
+/* Uniform clean placeholder slots */
+.bento-tile.is-empty {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1.5px dashed #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-empty-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-subtle);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   NATIVE <dialog> LIGHTBOX
+   -------------------------------------------------------------------------- */
+.gallery-lightbox-dialog {
+  border: none;
+  padding: 0;
+  margin: auto;
+  max-width: min(1040px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  background: transparent;
+  overflow: visible;
+}
+
+.gallery-lightbox-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.gallery-lightbox-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.gallery-lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-lightbox-img {
+  max-width: min(960px, calc(100vw - 48px));
+  max-height: calc(100dvh - 64px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.6);
+}
+
+.gallery-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  z-index: 3;
+  transition: all var(--transition-fast);
+}
+
+.gallery-lightbox-close:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.gallery-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  z-index: 3;
+  transition: all var(--transition-fast);
+}
+
+.gallery-lightbox-nav:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.gallery-lightbox-nav.nav-prev {
+  left: 14px;
+}
+
+.gallery-lightbox-nav.nav-next {
+  right: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .bento-duo-wrapper {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .bento-grid {
+    grid-auto-rows: 190px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-bento-section {
+    padding: 28px 0 64px;
+  }
+
+  .bento-grid {
+    grid-auto-rows: 120px;
+    gap: 10px;
+  }
+
+  .bento-tile {
+    border-radius: 14px;
+  }
+
+  .bento-extra-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .bento-extra-tile {
+    height: 190px;
+  }
+
+  .bento-trio-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .bento-trio-tile {
+    height: 240px;
+  }
+}

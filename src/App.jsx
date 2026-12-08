@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   MessageCircle,
   ArrowUpRight,
@@ -39,6 +39,24 @@ import {
 } from 'lucide-react';
 import './App.css';
 import SkillsCardsSection from './SkillsCardsSection';
+import GalleryPage from './GalleryPage';
+import JournalPage from './JournalPage';
+import { journalArticles } from './data/journalData';
+
+const parseRoute = (pathname) => {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  if (normalized === '/galerie') {
+    return { page: 'galerie', slug: null };
+  }
+  if (normalized === '/journal') {
+    return { page: 'journal', slug: null };
+  }
+  if (normalized.startsWith('/journal/')) {
+    const slug = decodeURIComponent(normalized.slice('/journal/'.length));
+    return { page: 'journal', slug: slug || null };
+  }
+  return { page: 'home', slug: null };
+};
 
 // Custom clean SVG Icons for Socials
 const GithubIcon = ({ size = 20, className = '' }) => (
@@ -241,19 +259,19 @@ const caseStudiesData = [
     id: 'cigusta-lome',
     num: '06',
     icon: 'utensils',
-    title: 'CIGUSTA Lomé Togo – Logiciel de Gestion de Restaurant & Caisse POS',
-    summary: 'Logiciel de gestion complet pour les restaurants : commandes, ventes, stocks, caisse et rapports.',
-    technologies: ['Laravel', 'Bootstrap', 'Point de vente (POS)', 'Impression Thermique'],
-    image: '/images/bernard-lifestyle.jpg',
+    title: 'CIGUSTA Lomé & GLACE ROYALE (Foire Togo 2000 – CETEF) – Gestion & Caisse POS',
+    summary: 'Logiciel de gestion complet déployé chez CIGUSTA Lomé et GLACE ROYALE à la Foire Togo 2000 (CETEF) : commandes synchronisées par département (cuisine, glace), caisse, comptes et supervision en tout temps.',
+    technologies: ['Laravel', 'Bootstrap', 'Point de vente (POS)', 'Multi-Départements', 'Impression Thermique'],
+    image: '/images/galerie/glace-royale-stand.jpg',
     flip: true,
     filterTags: ['gestion', 'paiement'],
     details: {
-      client: 'CIGUSTA Lomé Togo (Restaurant & Glacier)',
+      client: 'CIGUSTA Lomé Togo & GLACE ROYALE (Foire Togo 2000 – CETEF)',
       role: 'Co-concepteur & Développeur Logiciel (avec TIGHANEKOUBE Richard)',
-      context: 'CIGUSTA est une référence incontournable de la gastronomie et de la restauration à Lomé. L’établissement nécessitait un logiciel sur mesure puissant pour gérer l’affluence en salle, la synchronisation des commandes et les encaissements sans dépendre d’Internet.',
-      challenge: 'Garantir une transmission instantanée des commandes en cuisine/bar aux heures de pointe, éliminer les erreurs de commande et fiabiliser la caisse journalière.',
-      solution: 'Architecture en réseau local (LAN) avec terminaux tactiles serveurs, communication directe vers les imprimantes thermiques de tickets et module de caisse centralisé sous Laravel/MySQL.',
-      impact: 'Service en salle ultra-fluide, zéro arrêt de travail en cas de coupure Internet et traçabilité financière irréprochable des ventes.'
+      context: 'Initialement conçu pour CIGUSTA Lomé Togo, ce même système de gestion et de caisse POS a également été déployé pour GLACE ROYALE lors de la Foire Togo 2000 (CETEF). L’objectif : maîtriser chaque commande et chaque encaissement en période de forte affluence, sans dépendre d’Internet.',
+      challenge: 'Éviter que les différents départements (cuisine, glace, comptoir) ne se dérangent en pleine commande, éliminer les erreurs, fiabiliser les comptes journaliers et permettre à la direction de savoir exactement ce qui se passe en tout temps.',
+      solution: 'Architecture en réseau local (LAN) autonome avec prise de commandes synchronisée, routage automatique vers les imprimantes thermiques dédiées par département (cuisine, glace) et tableau de bord de caisse centralisé sous Laravel/MySQL pour le suivi et le contrôle en temps réel.',
+      impact: 'Organisation fluide entre les départements cuisine et glace même en plein rush, comptes rigoureusement contrôlés, visibilité complète sur l’activité en tout temps et zéro interruption en cas de coupure Internet.'
     }
   },
   {
@@ -321,7 +339,7 @@ const servicesData = [
 // Expérience et parcours (Section 5)
 const experiencesData = [
   {
-    period: '2022 — Aujourd’hui',
+    period: '2022 - Aujourd’hui',
     company: 'Ingénieur Logiciel & Concepteur de Solutions',
     location: 'Lomé, Togo',
     role: '+12 Solutions Conçues & Déployées (Multi-Secteurs)',
@@ -332,18 +350,18 @@ const experiencesData = [
     ]
   },
   {
-    period: '2024 — 2025',
-    company: 'CIGUSTA Lomé Togo (Restaurant & Glacier)',
+    period: '2024 - 2025',
+    company: 'CIGUSTA Lomé Togo & GLACE ROYALE (Foire Togo 2000 – CETEF)',
     location: 'Lomé, Togo',
-    role: 'Co-concepteur Logiciel de Restauration & Caisse POS (avec TIGHANEKOUBE Richard)',
-    tags: ['Flutter POS', 'Réseau LAN Dédié', 'ESC/POS Thermique', 'SQLite Local'],
+    role: 'Co-concepteur Logiciel de Restauration, Glacier & Caisse POS (avec TIGHANEKOUBE Richard)',
+    tags: ['Caisse POS', 'Réseau LAN Dédié', 'ESC/POS Thermique', 'Multi-Départements (Cuisine / Glace)'],
     tasks: [
-      'Conception et développement du logiciel complet : caisse tactile, prises de commandes serveurs, gestion des tables et stocks.',
-      'Architecture réseau local (LAN) autonome garantissant l’impression en cuisine/bar sans coupure Internet.'
+      'Conception et déploiement du même système de gestion complet chez CIGUSTA Lomé et GLACE ROYALE à la Foire Togo 2000 (CETEF) : caisse, commandes, comptes et suivi en temps réel.',
+      'Architecture réseau local (LAN) autonome avec routage par département (cuisine, glace) permettant de travailler sans se déranger en pleine commande et de garder le contrôle total en tout temps.'
     ]
   },
   {
-    period: '2025 — Janvier 2026',
+    period: '2025 - Janvier 2026',
     company: 'SAMRE Togo & ACMEDIA',
     location: 'Lomé, Togo (Agoè-Zongo)',
     role: 'Chef d’Équipe Technique & Lead Technique',
@@ -354,7 +372,7 @@ const experiencesData = [
     ]
   },
   {
-    period: '2025 — Janvier 2026',
+    period: '2025 - Janvier 2026',
     company: 'Institut VOLONTE',
     location: 'Lomé, Togo (Adétikopé)',
     role: 'Informaticien & Responsable Systèmes',
@@ -371,12 +389,12 @@ const experiencesData = [
     role: 'Licence en Informatique et Sécurité Informatique',
     tags: ['Diplôme FORMATEC', 'Sécurité Informatique', 'Cryptographie', 'Mémoire Soutenu'],
     tasks: [
-      'Soutenance du mémoire de licence professionnelle : « Conception d’une application de gestion de cours en ligne : cas de VOLONTEUNIVERSITY ».',
+      'Soutenance du mémoire de licence professionnelle : « CONCEPTION ET RÉALISATION D’UNE PLATEFORME DES COURS EN LIGNE : CAS DE VOLONTEUNIVERSITY ».',
       'Spécialisation poussée en sécurité informatique, cryptographie et développement logiciel sécurisé.'
     ]
   },
   {
-    period: '2020 — 2021',
+    period: '2020 - 2021',
     company: 'Lycée de Badou',
     location: 'Plateaux, Togo',
     role: 'Baccalauréat Scientifique (Mention Assez Bien)',
@@ -417,10 +435,97 @@ const workflowSteps = [
 
 
 export default function App() {
+  const [route, setRoute] = useState(() =>
+    typeof window !== 'undefined'
+      ? parseRoute(window.location.pathname)
+      : { page: 'home', slug: null }
+  );
+  const currentPage = route.page;
   const [activeFilter, setActiveFilter] = useState('tous');
   const [selectedCase, setSelectedCase] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setRoute(parseRoute(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (route.page === 'galerie') {
+      document.title = 'Galerie - Sewoda Komla Bernard (SKB)';
+    } else if (route.page === 'journal') {
+      const article = route.slug
+        ? journalArticles.find((a) => a.slug === route.slug)
+        : null;
+      document.title = article
+        ? `${article.title} - Journal SKB`
+        : 'Journal - Sewoda Komla Bernard (SKB)';
+    } else {
+      document.title = 'Sewoda Komla Bernard (SKB) - Lead Technique & Ingénieur Logiciel';
+    }
+  }, [route]);
+
+  const navigateToGallery = (e) => {
+    if (e) e.preventDefault();
+    setMobileMenuOpen(false);
+    setServicesDropdownOpen(false);
+    if (route.page !== 'galerie') {
+      window.history.pushState({}, '', '/galerie');
+      setRoute({ page: 'galerie', slug: null });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToJournal = (slug = null, e = null) => {
+    if (e) e.preventDefault();
+    setMobileMenuOpen(false);
+    setServicesDropdownOpen(false);
+    const targetUrl = slug ? `/journal/${slug}` : '/journal';
+    if (route.page !== 'journal' || route.slug !== slug) {
+      window.history.pushState({}, '', targetUrl);
+      setRoute({ page: 'journal', slug });
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToHome = (sectionId = null) => {
+    setMobileMenuOpen(false);
+    setServicesDropdownOpen(false);
+    const targetUrl = sectionId && sectionId !== 'accueil' ? `/#${sectionId}` : '/';
+    if (route.page !== 'home') {
+      window.history.pushState({}, '', targetUrl);
+      setRoute({ page: 'home', slug: null });
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          if (sectionId && sectionId !== 'accueil') {
+            const el = document.getElementById(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }, 40);
+      });
+    } else if (sectionId && sectionId !== 'accueil') {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleHomeLinkClick = (e, sectionId) => {
+    if (currentPage !== 'home') {
+      e.preventDefault();
+      navigateToHome(sectionId);
+    } else {
+      setServicesDropdownOpen(false);
+      setMobileMenuOpen(false);
+    }
+  };
 
   const filteredCases = activeFilter === 'tous'
     ? caseStudiesData
@@ -438,7 +543,12 @@ export default function App() {
           =================================================================== */}
       <header className="navbar">
         <div className="container nav-container">
-          <a href="#accueil" className="nav-brand" id="nav-brand-logo">
+          <a
+            href="/"
+            className="nav-brand"
+            id="nav-brand-logo"
+            onClick={(e) => handleHomeLinkClick(e, 'accueil')}
+          >
             <img
               src="/images/skb-symbol.jpg"
               alt="Logo SKB - Sewoda Komla Bernard"
@@ -453,13 +563,21 @@ export default function App() {
           <nav>
             <ul className={`nav-links ${mobileMenuOpen ? 'mobile-open' : ''}`}>
               <li>
-                <a href="#accueil" className="nav-link" onClick={() => setMobileMenuOpen(false)}>
+                <a
+                  href="/#accueil"
+                  className={`nav-link ${currentPage === 'home' ? 'active' : ''}`}
+                  onClick={(e) => handleHomeLinkClick(e, 'accueil')}
+                >
                   Accueil
                 </a>
               </li>
 
               <li>
-                <a href="#competences" className="nav-link" onClick={() => setMobileMenuOpen(false)}>
+                <a
+                  href="/#competences"
+                  className="nav-link"
+                  onClick={(e) => handleHomeLinkClick(e, 'competences')}
+                >
                   Compétences
                 </a>
               </li>
@@ -470,13 +588,15 @@ export default function App() {
                 onMouseLeave={() => setServicesDropdownOpen(false)}
               >
                 <a
-                  href="#services"
+                  href="/#services"
                   className="nav-link nav-dropdown-btn"
                   onClick={(e) => {
                     // on mobile, toggle dropdown
                     if (window.innerWidth <= 768) {
                       e.preventDefault();
                       setServicesDropdownOpen(!servicesDropdownOpen);
+                    } else {
+                      handleHomeLinkClick(e, 'services');
                     }
                   }}
                 >
@@ -487,33 +607,33 @@ export default function App() {
                 {servicesDropdownOpen && (
                   <div className="nav-dropdown-menu">
                     <a
-                      href="#services"
+                      href="/#services"
                       className="dropdown-link"
-                      onClick={() => { setServicesDropdownOpen(false); setMobileMenuOpen(false); }}
+                      onClick={(e) => handleHomeLinkClick(e, 'services')}
                     >
                       <span className="dropdown-link-title">Services & Offres</span>
                       <span className="dropdown-link-sub">Développement Web, Mobile & Cloud</span>
                     </a>
                     <a
-                      href="#projets"
+                      href="/#projets"
                       className="dropdown-link"
-                      onClick={() => { setServicesDropdownOpen(false); setMobileMenuOpen(false); }}
+                      onClick={(e) => handleHomeLinkClick(e, 'projets')}
                     >
                       <span className="dropdown-link-title">Projets Phares</span>
                       <span className="dropdown-link-sub">SAMRE, FlyPoints, ZOO, CIGUSTA (+12 solutions)</span>
                     </a>
                     <a
-                      href="#parcours"
+                      href="/#parcours"
                       className="dropdown-link"
-                      onClick={() => { setServicesDropdownOpen(false); setMobileMenuOpen(false); }}
+                      onClick={(e) => handleHomeLinkClick(e, 'parcours')}
                     >
                       <span className="dropdown-link-title">Expérience & Parcours</span>
                       <span className="dropdown-link-sub">+12 Solutions, CIGUSTA, FORMATEC, SAMRE</span>
                     </a>
                     <a
-                      href="#methode"
+                      href="/#methode"
                       className="dropdown-link"
-                      onClick={() => { setServicesDropdownOpen(false); setMobileMenuOpen(false); }}
+                      onClick={(e) => handleHomeLinkClick(e, 'methode')}
                     >
                       <span className="dropdown-link-title">Méthode de travail</span>
                       <span className="dropdown-link-sub">Processus de conception en 4 étapes</span>
@@ -523,8 +643,22 @@ export default function App() {
               </li>
 
               <li>
-                <a href="#contact" className="nav-link" onClick={() => setMobileMenuOpen(false)}>
-                  Contact
+                <a
+                  href="/galerie"
+                  className={`nav-link ${currentPage === 'galerie' ? 'active' : ''}`}
+                  onClick={navigateToGallery}
+                >
+                  Galerie
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="/journal"
+                  className={`nav-link ${currentPage === 'journal' ? 'active' : ''}`}
+                  onClick={(e) => navigateToJournal(null, e)}
+                >
+                  Journal
                 </a>
               </li>
             </ul>
@@ -555,468 +689,479 @@ export default function App() {
       </header>
 
       {/* ===================================================================
-          1. HERO (ACCUEIL)
+          PAGES DÉDIÉES (GALERIE / JOURNAL) OU PAGE D'ACCUEIL
           =================================================================== */}
-      <main>
-        <section id="accueil" className="hero-section">
-          <div className="container">
-            <div className="hero-grid">
+      {currentPage === 'galerie' ? (
+        <GalleryPage />
+      ) : currentPage === 'journal' ? (
+        <JournalPage
+          articleSlug={route.slug}
+          onOpenArticle={(slug) => navigateToJournal(slug)}
+          onBackToJournal={() => navigateToJournal(null)}
+          getWhatsAppUrl={getWhatsAppUrl}
+        />
+      ) : (
+        <main>
+          <section id="accueil" className="hero-section">
+            <div className="container">
+              <div className="hero-grid">
 
-              {/* Left Column */}
-              <div className="hero-content">
-                <h1 className="hero-title">
-                  Lead Technique, <span className="highlight">Chef de Projet & Ingénieur Logiciel</span>
-                </h1>
+                {/* Left Column */}
+                <div className="hero-content">
+                  <h1 className="hero-title">
+                    Lead Technique, <span className="highlight">Chef de Projet & Ingénieur Logiciel</span>
+                  </h1>
 
-                <p className="hero-description">
-                  Bonjour ! Je suis <strong>Sewoda Komla Bernard</strong>, également connu sous le pseudonyme <strong>SKB</strong>.{' '}
-                  <strong>Chef d'équipe technique & Lead Technique</strong> (notamment sur la plateforme <strong>SAMRE</strong>), spécialisé dans le <strong>pilotage et la direction de projets logiciels</strong>.
-                  Diplômé en <strong>Informatique et Sécurité Informatique</strong> à l'<strong>Université FORMATEC</strong>,
-                  j'ai conçu et résolu plus de <strong>12 solutions logicielles complètes</strong> dans divers domaines :
-                  restauration (concepteur du logiciel de gestion de restaurant pour <strong>CIGUSTA Lomé Togo</strong> avec <strong>TIGHANEKOUBE Richard</strong>),
-                  plateformes RH & emploi (<strong>SAMRE</strong> au Togo et à l'international),
-                  billetterie aérienne (<strong>FlyPoints</strong> pour régler ses billets d’avion sans stress),
-                  financement de projets & investissement (<strong>ZOO</strong>),
-                  écoles et universités (<strong>VOLONTEUNIVERSITY</strong>), BTP & chantiers, et microfinance (suite complète : portail web d'administration, application mobile de caisse sous <strong>Flutter</strong> et application mobile terrain de collecte des tontines sous <strong>React Native</strong>).
-                  Spécialiste <strong>Laravel, Python, Django, React, TypeScript et Flutter</strong>, j’accompagne les organisations
-                  de l'idée à la production.
-                </p>
+                  <p className="hero-description">
+                    Bonjour ! Je suis <strong>Sewoda Komla Bernard</strong>, également connu sous le pseudonyme <strong>SKB</strong>.{' '}
+                    <strong>Chef d'équipe technique & Lead Technique</strong> (notamment sur la plateforme <strong>SAMRE</strong>), spécialisé dans le <strong>pilotage et la direction de projets logiciels</strong>.
+                    Diplômé en <strong>Informatique et Sécurité Informatique</strong> à l'<strong>Université FORMATEC</strong>,
+                    j'ai conçu et résolu plus de <strong>12 solutions logicielles complètes</strong> dans divers domaines :
+                    restauration & glacier (concepteur du logiciel de gestion et caisse POS pour <strong>CIGUSTA Lomé Togo</strong> et <strong>GLACE ROYALE</strong> à la <strong>Foire Togo 2000 – CETEF</strong> avec <strong>TIGHANEKOUBE Richard</strong>),
+                    plateformes RH & emploi (<strong>SAMRE</strong> au Togo et à l'international),
+                    billetterie aérienne (<strong>FlyPoints</strong> pour régler ses billets d’avion sans stress),
+                    financement de projets & investissement (<strong>ZOO</strong>),
+                    écoles et universités (<strong>VOLONTEUNIVERSITY</strong>), BTP & chantiers, et microfinance (suite complète : portail web d'administration, application mobile de caisse sous <strong>Flutter</strong> et application mobile terrain de collecte des tontines sous <strong>React Native</strong>).
+                    Spécialiste <strong>Laravel, Python, Django, React, TypeScript et Flutter</strong>, j’accompagne les organisations
+                    de l'idée à la production.
+                  </p>
 
-                <div className="hero-actions">
-                  <a
-                    href={getWhatsAppUrl("Bonjour Bernard, j'aimerais vous contacter concernant une opportunité de développement logiciel.")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                    id="hero-cta-whatsapp"
-                  >
-                    <MessageCircle size={18} />
-                    <span>Discuter sur WhatsApp</span>
-                  </a>
+                  <div className="hero-actions">
+                    <a
+                      href={getWhatsAppUrl("Bonjour Bernard, j'aimerais vous contacter concernant une opportunité de développement logiciel.")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                      id="hero-cta-whatsapp"
+                    >
+                      <MessageCircle size={18} />
+                      <span>Discuter sur WhatsApp</span>
+                    </a>
 
-                  <a href="#projets" className="btn-secondary" id="hero-cta-cases">
-                    <span>Explorer mes réalisations</span>
-                    <ArrowUpRight size={18} />
-                  </a>
+                    <a href="#projets" className="btn-secondary" id="hero-cta-cases">
+                      <span>Explorer mes réalisations</span>
+                      <ArrowUpRight size={18} />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right Column: Bernard's Cutout Image without background, enlarged */}
+                <div className="hero-image-wrapper">
+                  <div className="hero-cutout-container">
+                    <img
+                      src="/images/bernard-hero-cutout.png"
+                      onError={(e) => { e.target.src = '/images/bernard-hero-mizko.jpg'; }}
+                      alt="Sewoda Komla Bernard - Développeur Full-Stack et Lead Technique à Lomé"
+                      className="hero-cutout-img"
+                      fetchPriority="high"
+                      loading="eager"
+                    />
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          {/* ===================================================================
+            2. PROJETS MAJEURS & RÉALISATIONS (REPRODUCTION FIDÈLE DE LA MAQUETTE)
+            =================================================================== */}
+          <section id="projets" className="projects-showcase-section">
+            <div className="container">
+
+              {/* Header: Left Text + Filters, Right Organic Graphic */}
+              <div className="projects-top-header">
+                <div className="projects-header-left">
+                  <h2 className="projects-main-title">Projets majeurs & Réalisations concrètes</h2>
+                  <p className="projects-main-subtitle">
+                    Plus de 12 solutions logicielles conçues et déployées avec succès. Découvrez comment mes compétences techniques et ma vision stratégique créent de la valeur et transforment des idées en réalités impactantes.
+                  </p>
+
+                  {/* Filter Pills matching Mockup */}
+                  <div className="projects-filter-pills">
+                    {filterOptions.map((f) => (
+                      <button
+                        key={f.id}
+                        className={`project-pill-btn ${activeFilter === f.id ? 'active' : ''}`}
+                        onClick={() => setActiveFilter(f.id)}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="projects-header-right">
+                  <div className="projects-hero-graphic">
+                    <img
+                      src="/images/bernard-consulting.jpg"
+                      alt="Bernard Sewoda - Concepteur Logiciel & Stratégie"
+                      className="projects-hero-graphic-img"
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* Right Column: Bernard's Cutout Image without background, enlarged */}
-              <div className="hero-image-wrapper">
-                <div className="hero-cutout-container">
-                  <img
-                    src="/images/bernard-hero-cutout.png"
-                    onError={(e) => { e.target.src = '/images/bernard-hero-mizko.jpg'; }}
-                    alt="Sewoda Komla Bernard - Développeur Full-Stack et Lead Technique à Lomé"
-                    className="hero-cutout-img"
-                    fetchPriority="high"
-                    loading="eager"
-                  />
+              {/* Alternating Zig-Zag Timeline with Serpentine Winding Line */}
+              <div className="projects-timeline-container">
+                <div className="projects-timeline-list">
+                  {filteredCases.map((item, idx) => {
+                    const nextItem = filteredCases[idx + 1];
+                    const isLeft = !item.flip;
+                    const nextIsLeft = nextItem ? !nextItem.flip : false;
+
+                    return (
+                      <React.Fragment key={item.id}>
+                        <div
+                          className={`timeline-row ${item.flip ? 'row-flipped' : 'row-normal'}`}
+                        >
+                          {/* Left Column */}
+                          <div className="timeline-col timeline-col-left">
+                            {!item.flip ? (
+                              <div className="timeline-card-content">
+                                <h3 className="timeline-card-title">{item.title}</h3>
+                                <p className="timeline-card-desc">{item.summary}</p>
+                                <div className="timeline-card-tags">
+                                  {item.technologies.map((tech, i) => (
+                                    <span key={i} className="timeline-tag-pill">{tech}</span>
+                                  ))}
+                                </div>
+                                <button
+                                  className="timeline-action-link"
+                                  onClick={() => setSelectedCase(item)}
+                                >
+                                  <span>Voir les détails du projet</span>
+                                  <ArrowRight size={16} />
+                                </button>
+                              </div>
+                            ) : (
+                              <div className="timeline-card-media" onClick={() => setSelectedCase(item)}>
+                                <img
+                                  src={item.image}
+                                  alt={item.title}
+                                  className="timeline-media-img"
+                                  loading="lazy"
+                                />
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Center Column: Continuous Serpentine Rail Track + Number Circle */}
+                          <div className="timeline-center-col">
+                            <div className={`timeline-track-rail ${isLeft ? 'rail-left' : 'rail-right'} ${idx === 0 ? 'rail-first' : ''} ${idx === filteredCases.length - 1 ? 'rail-last' : ''}`}>
+                              {idx > 0 && <span className="timeline-rail-dot dot-top" />}
+                              <span className="timeline-rail-dot dot-mid" />
+                              {idx < filteredCases.length - 1 && <span className="timeline-rail-dot dot-bot" />}
+                            </div>
+
+                            <div className={`timeline-node-circle ${isLeft ? 'circle-left' : 'circle-right'}`}>
+                              {item.num}
+                            </div>
+                          </div>
+
+                          {/* Right Column */}
+                          <div className="timeline-col timeline-col-right">
+                            {item.flip ? (
+                              <div className="timeline-card-content">
+                                <h3 className="timeline-card-title">{item.title}</h3>
+                                <p className="timeline-card-desc">{item.summary}</p>
+                                <div className="timeline-card-tags">
+                                  {item.technologies.map((tech, i) => (
+                                    <span key={i} className="timeline-tag-pill">{tech}</span>
+                                  ))}
+                                </div>
+                                <button
+                                  className="timeline-action-link"
+                                  onClick={() => setSelectedCase(item)}
+                                >
+                                  <span>Voir les détails du projet</span>
+                                  <ArrowRight size={16} />
+                                </button>
+                              </div>
+                            ) : (
+                              <div className="timeline-card-media" onClick={() => setSelectedCase(item)}>
+                                <img
+                                  src={item.image}
+                                  alt={item.title}
+                                  className="timeline-media-img"
+                                  loading="lazy"
+                                />
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Serpentine Connecting Curved Line to Next Project */}
+                        {nextItem && (
+                          <div className="timeline-step-connector">
+                            <svg
+                              className="timeline-connector-svg"
+                              viewBox="0 0 100 60"
+                              preserveAspectRatio="none"
+                            >
+                              {isLeft && !nextIsLeft ? (
+                                /* Left rail (20px) to Right rail (80px) serpentine S-curve */
+                                <path
+                                  d="M 20,0 L 20,10 Q 20,30 40,30 L 60,30 Q 80,30 80,50 L 80,60"
+                                  fill="none"
+                                  stroke="#fed7aa"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                />
+                              ) : !isLeft && nextIsLeft ? (
+                                /* Right rail (80px) to Left rail (20px) serpentine S-curve */
+                                <path
+                                  d="M 80,0 L 80,10 Q 80,30 60,30 L 40,30 Q 20,30 20,50 L 20,60"
+                                  fill="none"
+                                  stroke="#fed7aa"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                />
+                              ) : (
+                                /* Straight connection fallback */
+                                <path
+                                  d={isLeft ? "M 20,0 L 20,60" : "M 80,0 L 80,60"}
+                                  fill="none"
+                                  stroke="#fed7aa"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                />
+                              )}
+                            </svg>
+                          </div>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
                 </div>
               </div>
 
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ===================================================================
-            2. PROJETS MAJEURS & RÉALISATIONS (REPRODUCTION FIDÈLE DE LA MAQUETTE)
-            =================================================================== */}
-        <section id="projets" className="projects-showcase-section">
-          <div className="container">
+          {/* Modal de détail d'architecture */}
+          {selectedCase && (
+            <div className="modal-overlay" onClick={() => setSelectedCase(null)}>
+              <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                <div className="modal-header">
+                  <div>
+                    <h3 style={{ fontSize: '1.6rem', margin: 0 }}>{selectedCase.title}</h3>
+                    <p style={{ color: '#6b7280', fontSize: '0.9rem', marginTop: '4px' }}>{selectedCase.details.role} • {selectedCase.details.client}</p>
+                  </div>
+                  <button className="modal-close-btn" onClick={() => setSelectedCase(null)}>
+                    <X size={20} />
+                  </button>
+                </div>
 
-            {/* Header: Left Text + Filters, Right Organic Graphic */}
-            <div className="projects-top-header">
-              <div className="projects-header-left">
-                <h2 className="projects-main-title">Projets majeurs & Réalisations concrètes</h2>
-                <p className="projects-main-subtitle">
-                  Plus de 12 solutions logicielles conçues et déployées avec succès. Découvrez comment mes compétences techniques et ma vision stratégique créent de la valeur et transforment des idées en réalités impactantes.
-                </p>
+                <div className="modal-body">
+                  <div>
+                    <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>Le Contexte & L’Objectif</h4>
+                    <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.context}</p>
+                  </div>
 
-                {/* Filter Pills matching Mockup */}
-                <div className="projects-filter-pills">
-                  {filterOptions.map((f) => (
-                    <button
-                      key={f.id}
-                      className={`project-pill-btn ${activeFilter === f.id ? 'active' : ''}`}
-                      onClick={() => setActiveFilter(f.id)}
+                  <div>
+                    <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>Le Défi Technique</h4>
+                    <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.challenge}</p>
+                  </div>
+
+                  <div>
+                    <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>L’Architecture & La Solution Mise en Place</h4>
+                    <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.solution}</p>
+                  </div>
+
+                  <div>
+                    <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#059669' }}>Résultat & Valeur Livrée</h4>
+                    <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.impact}</p>
+                  </div>
+
+                  <div style={{ paddingTop: '10px' }}>
+                    <a
+                      href={getWhatsAppUrl(`Bonjour Bernard, j'aimerais échanger avec vous au sujet du projet ${selectedCase.title}`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                      style={{ width: 'fit-content' }}
                     >
-                      {f.label}
-                    </button>
+                      <MessageCircle size={18} />
+                      <span>Échanger sur ce type de projet</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ===================================================================
+            3. COMPÉTENCES TECHNIQUES & STACK LOGICIEL (CARTES MODERNES)
+            =================================================================== */}
+          <SkillsCardsSection />
+
+          {/* ===================================================================
+            4. SERVICES & DOMAINES D'INTERVENTION (LISTE ÉDITORIALE)
+            =================================================================== */}
+          <section id="services" className="services-section-wrapper">
+            <div className="container">
+              <div className="services-layout">
+                <div className="services-intro">
+                  <h2 className="services-main-title">Services & Domaines d'intervention</h2>
+                  <p className="services-subtitle">
+                    De la conception au déploiement sécurisé.
+                  </p>
+                  <a
+                    href={getWhatsAppUrl("Bonjour Bernard, j'aimerais discuter d'un projet.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="services-intro-link"
+                  >
+                    <span>Discuter d'un projet</span>
+                    <ArrowUpRight size={16} />
+                  </a>
+                </div>
+
+                <ol className="services-list">
+                  {servicesData.map((service, index) => (
+                    <li key={service.id} className="services-row" style={{ '--i': index }}>
+                      <a
+                        href={getWhatsAppUrl(`Bonjour Bernard, je suis intéressé par : ${service.title}`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="services-row-link"
+                      >
+                        <span className="services-row-num">{String(index + 1).padStart(2, '0')}</span>
+                        <div className="services-row-main">
+                          <h3 className="services-row-title">{service.title}</h3>
+                          <p className="services-row-desc">{service.desc}</p>
+                        </div>
+                        <span className="services-row-stack">{service.stack}</span>
+                        <ArrowUpRight size={20} className="services-row-arrow" />
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          {/* ===================================================================
+            5. EXPÉRIENCE ET FORMATION (TIMELINE ÉDITORIALE)
+            =================================================================== */}
+          <section id="parcours" className="career-section-wrapper">
+            <div className="container">
+              <div className="career-layout">
+                {/* Colonne gauche : Titre éditorial + faits marquants fixes */}
+                <div className="career-intro">
+                  <h2 className="career-main-title">Expérience professionnelle & Formation</h2>
+                  <p className="career-subtitle">
+                    Pilotage et direction de projets logiciels, encadrement d'équipes techniques et spécialisation universitaire en sécurité informatique.
+                  </p>
+
+                  <div className="career-stats-strip">
+                    <div className="career-stat-card">
+                      <span className="career-stat-num">+12</span>
+                      <span className="career-stat-text">Solutions Déployées</span>
+                    </div>
+                    <div className="career-stat-card">
+                      <span className="career-stat-num">LEAD & CHEF D'ÉQUIPE</span>
+                      <span className="career-stat-text">SAMRE & Projets Majeurs</span>
+                    </div>
+                    <div className="career-stat-card">
+                      <span className="career-stat-num">FORMATEC</span>
+                      <span className="career-stat-text">Sécurité Informatique</span>
+                    </div>
+                  </div>
+
+                  <a
+                    href={getWhatsAppUrl("Bonjour Bernard, j'aimerais échanger au sujet de votre parcours.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="career-intro-link"
+                  >
+                    <span>Discuter d'une opportunité</span>
+                    <ArrowUpRight size={16} />
+                  </a>
+                </div>
+
+                {/* Colonne droite : Chronologie sans cartes, continue et épurée */}
+                <div className="career-timeline">
+                  {experiencesData.map((exp, index) => (
+                    <div key={index} className="career-entry">
+                      <div className="career-node-column">
+                        <div className="career-node-dot" />
+                        <div className="career-node-line" />
+                      </div>
+
+                      <div className="career-entry-body">
+                        <div className="career-entry-meta">
+                          <span className="career-entry-period">{exp.period}</span>
+                          <span className="career-meta-sep">•</span>
+                          <span className="career-entry-location">{exp.location}</span>
+                        </div>
+
+                        <h3 className="career-entry-company">{exp.company}</h3>
+                        <h4 className="career-entry-role">{exp.role}</h4>
+
+                        <ul className="career-entry-tasks">
+                          {exp.tasks.map((task, tIndex) => (
+                            <li key={tIndex}>{task}</li>
+                          ))}
+                        </ul>
+
+                        {exp.tags && (
+                          <div className="career-entry-tags">
+                            {exp.tags.map((tag, tagIndex) => (
+                              <span key={tagIndex} className="career-tech-tag">{tag}</span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
-
-              <div className="projects-header-right">
-                <div className="projects-hero-graphic">
-                  <img
-                    src="/images/bernard-consulting.jpg"
-                    alt="Bernard Sewoda - Concepteur Logiciel & Stratégie"
-                    className="projects-hero-graphic-img"
-                  />
-                </div>
-              </div>
             </div>
+          </section>
 
-            {/* Alternating Zig-Zag Timeline with Serpentine Winding Line */}
-            <div className="projects-timeline-container">
-              <div className="projects-timeline-list">
-                {filteredCases.map((item, idx) => {
-                  const nextItem = filteredCases[idx + 1];
-                  const isLeft = !item.flip;
-                  const nextIsLeft = nextItem ? !nextItem.flip : false;
-
-                  return (
-                    <React.Fragment key={item.id}>
-                      <div
-                        className={`timeline-row ${item.flip ? 'row-flipped' : 'row-normal'}`}
-                      >
-                        {/* Left Column */}
-                        <div className="timeline-col timeline-col-left">
-                          {!item.flip ? (
-                            <div className="timeline-card-content">
-                              <h3 className="timeline-card-title">{item.title}</h3>
-                              <p className="timeline-card-desc">{item.summary}</p>
-                              <div className="timeline-card-tags">
-                                {item.technologies.map((tech, i) => (
-                                  <span key={i} className="timeline-tag-pill">{tech}</span>
-                                ))}
-                              </div>
-                              <button
-                                className="timeline-action-link"
-                                onClick={() => setSelectedCase(item)}
-                              >
-                                <span>Voir les détails du projet</span>
-                                <ArrowRight size={16} />
-                              </button>
-                            </div>
-                          ) : (
-                            <div className="timeline-card-media" onClick={() => setSelectedCase(item)}>
-                              <img
-                                src={item.image}
-                                alt={item.title}
-                                className="timeline-media-img"
-                                loading="lazy"
-                              />
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Center Column: Continuous Serpentine Rail Track + Number Circle */}
-                        <div className="timeline-center-col">
-                          <div className={`timeline-track-rail ${isLeft ? 'rail-left' : 'rail-right'} ${idx === 0 ? 'rail-first' : ''} ${idx === filteredCases.length - 1 ? 'rail-last' : ''}`}>
-                            {idx > 0 && <span className="timeline-rail-dot dot-top" />}
-                            <span className="timeline-rail-dot dot-mid" />
-                            {idx < filteredCases.length - 1 && <span className="timeline-rail-dot dot-bot" />}
-                          </div>
-
-                          <div className={`timeline-node-circle ${isLeft ? 'circle-left' : 'circle-right'}`}>
-                            {item.num}
-                          </div>
-                        </div>
-
-                        {/* Right Column */}
-                        <div className="timeline-col timeline-col-right">
-                          {item.flip ? (
-                            <div className="timeline-card-content">
-                              <h3 className="timeline-card-title">{item.title}</h3>
-                              <p className="timeline-card-desc">{item.summary}</p>
-                              <div className="timeline-card-tags">
-                                {item.technologies.map((tech, i) => (
-                                  <span key={i} className="timeline-tag-pill">{tech}</span>
-                                ))}
-                              </div>
-                              <button
-                                className="timeline-action-link"
-                                onClick={() => setSelectedCase(item)}
-                              >
-                                <span>Voir les détails du projet</span>
-                                <ArrowRight size={16} />
-                              </button>
-                            </div>
-                          ) : (
-                            <div className="timeline-card-media" onClick={() => setSelectedCase(item)}>
-                              <img
-                                src={item.image}
-                                alt={item.title}
-                                className="timeline-media-img"
-                                loading="lazy"
-                              />
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Serpentine Connecting Curved Line to Next Project */}
-                      {nextItem && (
-                        <div className="timeline-step-connector">
-                          <svg
-                            className="timeline-connector-svg"
-                            viewBox="0 0 100 60"
-                            preserveAspectRatio="none"
-                          >
-                            {isLeft && !nextIsLeft ? (
-                              /* Left rail (20px) to Right rail (80px) serpentine S-curve */
-                              <path
-                                d="M 20,0 L 20,10 Q 20,30 40,30 L 60,30 Q 80,30 80,50 L 80,60"
-                                fill="none"
-                                stroke="#fed7aa"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                              />
-                            ) : !isLeft && nextIsLeft ? (
-                              /* Right rail (80px) to Left rail (20px) serpentine S-curve */
-                              <path
-                                d="M 80,0 L 80,10 Q 80,30 60,30 L 40,30 Q 20,30 20,50 L 20,60"
-                                fill="none"
-                                stroke="#fed7aa"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                              />
-                            ) : (
-                              /* Straight connection fallback */
-                              <path
-                                d={isLeft ? "M 20,0 L 20,60" : "M 80,0 L 80,60"}
-                                fill="none"
-                                stroke="#fed7aa"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                              />
-                            )}
-                          </svg>
-                        </div>
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* Modal de détail d'architecture */}
-        {selectedCase && (
-          <div className="modal-overlay" onClick={() => setSelectedCase(null)}>
-            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-              <div className="modal-header">
-                <div>
-                  <h3 style={{ fontSize: '1.6rem', margin: 0 }}>{selectedCase.title}</h3>
-                  <p style={{ color: '#6b7280', fontSize: '0.9rem', marginTop: '4px' }}>{selectedCase.details.role} • {selectedCase.details.client}</p>
-                </div>
-                <button className="modal-close-btn" onClick={() => setSelectedCase(null)}>
-                  <X size={20} />
-                </button>
-              </div>
-
-              <div className="modal-body">
-                <div>
-                  <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>Le Contexte & L’Objectif</h4>
-                  <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.context}</p>
-                </div>
-
-                <div>
-                  <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>Le Défi Technique</h4>
-                  <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.challenge}</p>
-                </div>
-
-                <div>
-                  <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>L’Architecture & La Solution Mise en Place</h4>
-                  <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.solution}</p>
-                </div>
-
-                <div>
-                  <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#059669' }}>Résultat & Valeur Livrée</h4>
-                  <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.impact}</p>
-                </div>
-
-                <div style={{ paddingTop: '10px' }}>
-                  <a
-                    href={getWhatsAppUrl(`Bonjour Bernard, j'aimerais échanger avec vous au sujet du projet ${selectedCase.title}`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                    style={{ width: 'fit-content' }}
-                  >
-                    <MessageCircle size={18} />
-                    <span>Échanger sur ce type de projet</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ===================================================================
-            3. COMPÉTENCES TECHNIQUES & STACK LOGICIEL (CARTES MODERNES)
+          {/* ===================================================================
+            6. MÉTHODE DE TRAVAIL (PROCESSUS ÉDITORIAL HAUT DE GAMME)
             =================================================================== */}
-        <SkillsCardsSection />
-
-        {/* ===================================================================
-            4. SERVICES & DOMAINES D'INTERVENTION (LISTE ÉDITORIALE)
-            =================================================================== */}
-        <section id="services" className="services-section-wrapper">
-          <div className="container">
-            <div className="services-layout">
-              <div className="services-intro">
-                <h2 className="services-main-title">Services & Domaines d'intervention</h2>
-                <p className="services-subtitle">
-                  De la conception au déploiement sécurisé.
-                </p>
-                <a
-                  href={getWhatsAppUrl("Bonjour Bernard, j'aimerais discuter d'un projet.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="services-intro-link"
-                >
-                  <span>Discuter d'un projet</span>
-                  <ArrowUpRight size={16} />
-                </a>
+          <section id="methode" className="method-section-wrapper">
+            <div className="container">
+              <div className="method-head">
+                <h2 className="method-main-title">Méthode de travail</h2>
+                <p className="method-subtitle">Quatre phases, du besoin à la production.</p>
               </div>
 
-              <ol className="services-list">
-                {servicesData.map((service, index) => (
-                  <li key={service.id} className="services-row" style={{ '--i': index }}>
-                    <a
-                      href={getWhatsAppUrl(`Bonjour Bernard, je suis intéressé par : ${service.title}`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="services-row-link"
-                    >
-                      <span className="services-row-num">{String(index + 1).padStart(2, '0')}</span>
-                      <div className="services-row-main">
-                        <h3 className="services-row-title">{service.title}</h3>
-                        <p className="services-row-desc">{service.desc}</p>
-                      </div>
-                      <span className="services-row-stack">{service.stack}</span>
-                      <ArrowUpRight size={20} className="services-row-arrow" />
-                    </a>
+              <ol className="method-rail">
+                {workflowSteps.map((step) => (
+                  <li key={step.step} className="method-phase">
+                    <div className="method-phase-marker">
+                      <span className="method-phase-dot" />
+                    </div>
+                    <span className="method-phase-num">{step.step}</span>
+                    <h3 className="method-phase-title">{step.title}</h3>
+                    <p className="method-phase-desc">{step.desc}</p>
+                    <p className="method-phase-output">
+                      <ArrowUpRight size={14} />
+                      {step.deliverable}
+                    </p>
                   </li>
                 ))}
               </ol>
+
+              <a
+                href={getWhatsAppUrl("Bonjour Bernard, j'aimerais échanger sur le cadrage d'un projet.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="method-cta"
+              >
+                <span>Démarrer un cadrage</span>
+                <ArrowUpRight size={16} />
+              </a>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ===================================================================
-            5. EXPÉRIENCE ET FORMATION (TIMELINE ÉDITORIALE)
-            =================================================================== */}
-        <section id="parcours" className="career-section-wrapper">
-          <div className="container">
-            <div className="career-layout">
-              {/* Colonne gauche : Titre éditorial + faits marquants fixes */}
-              <div className="career-intro">
-                <h2 className="career-main-title">Expérience professionnelle & Formation</h2>
-                <p className="career-subtitle">
-                  Pilotage et direction de projets logiciels, encadrement d'équipes techniques et spécialisation universitaire en sécurité informatique.
-                </p>
-
-                <div className="career-stats-strip">
-                  <div className="career-stat-card">
-                    <span className="career-stat-num">+12</span>
-                    <span className="career-stat-text">Solutions Déployées</span>
-                  </div>
-                  <div className="career-stat-card">
-                    <span className="career-stat-num">LEAD & CHEF D'ÉQUIPE</span>
-                    <span className="career-stat-text">SAMRE & Projets Majeurs</span>
-                  </div>
-                  <div className="career-stat-card">
-                    <span className="career-stat-num">FORMATEC</span>
-                    <span className="career-stat-text">Sécurité Informatique</span>
-                  </div>
-                </div>
-
-                <a
-                  href={getWhatsAppUrl("Bonjour Bernard, j'aimerais échanger au sujet de votre parcours.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="career-intro-link"
-                >
-                  <span>Discuter d'une opportunité</span>
-                  <ArrowUpRight size={16} />
-                </a>
-              </div>
-
-              {/* Colonne droite : Chronologie sans cartes, continue et épurée */}
-              <div className="career-timeline">
-                {experiencesData.map((exp, index) => (
-                  <div key={index} className="career-entry">
-                    <div className="career-node-column">
-                      <div className="career-node-dot" />
-                      <div className="career-node-line" />
-                    </div>
-
-                    <div className="career-entry-body">
-                      <div className="career-entry-meta">
-                        <span className="career-entry-period">{exp.period}</span>
-                        <span className="career-meta-sep">•</span>
-                        <span className="career-entry-location">{exp.location}</span>
-                      </div>
-
-                      <h3 className="career-entry-company">{exp.company}</h3>
-                      <h4 className="career-entry-role">{exp.role}</h4>
-
-                      <ul className="career-entry-tasks">
-                        {exp.tasks.map((task, tIndex) => (
-                          <li key={tIndex}>{task}</li>
-                        ))}
-                      </ul>
-
-                      {exp.tags && (
-                        <div className="career-entry-tags">
-                          {exp.tags.map((tag, tagIndex) => (
-                            <span key={tagIndex} className="career-tech-tag">{tag}</span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            6. MÉTHODE DE TRAVAIL (PROCESSUS ÉDITORIAL HAUT DE GAMME)
-            =================================================================== */}
-        <section id="methode" className="method-section-wrapper">
-          <div className="container">
-            <div className="method-head">
-              <h2 className="method-main-title">Méthode de travail</h2>
-              <p className="method-subtitle">Quatre phases, du besoin à la production.</p>
-            </div>
-
-            <ol className="method-rail">
-              {workflowSteps.map((step) => (
-                <li key={step.step} className="method-phase">
-                  <div className="method-phase-marker">
-                    <span className="method-phase-dot" />
-                  </div>
-                  <span className="method-phase-num">{step.step}</span>
-                  <h3 className="method-phase-title">{step.title}</h3>
-                  <p className="method-phase-desc">{step.desc}</p>
-                  <p className="method-phase-output">
-                    <ArrowUpRight size={14} />
-                    {step.deliverable}
-                  </p>
-                </li>
-              ))}
-            </ol>
-
-            <a
-              href={getWhatsAppUrl("Bonjour Bernard, j'aimerais échanger sur le cadrage d'un projet.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="method-cta"
-            >
-              <span>Démarrer un cadrage</span>
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
-        </section>
-
-      </main>
+        </main>
+      )}
 
       {/* ===================================================================
           VRAI FOOTER PERSO EN BLANC (SANS FORMULAIRE)
@@ -1093,7 +1238,7 @@ export default function App() {
                   <TiktokIcon size={18} />
                 </a>
                 <a
-                  href="https://www.facebook.com/sewoda.bernard"
+                  href="https://www.facebook.com/sewoda.komla.bernard/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer-social-circle facebook"
@@ -1166,7 +1311,7 @@ export default function App() {
                     <MapPin size={16} className="footer-link-icon" />
                     <div>
                       <span className="footer-link-sub">Localisation</span>
-                      <span className="footer-link-main">Adidogomé — Lomé, Togo</span>
+                      <span className="footer-link-main">Togo</span>
                     </div>
                   </div>
                 </li>
@@ -1177,11 +1322,13 @@ export default function App() {
             <div className="footer-col">
               <h4 className="footer-col-heading">Navigation</h4>
               <ul className="footer-nav-list">
-                <li><a href="#accueil">Accueil</a></li>
-                <li><a href="#projets">Projets & Réalisations</a></li>
-                <li><a href="#services">Services & Architecture</a></li>
-                <li><a href="#parcours">Expérience & Formation</a></li>
-                <li><a href="#methode">Méthode de travail</a></li>
+                <li><a href="/#accueil" onClick={(e) => handleHomeLinkClick(e, 'accueil')}>Accueil</a></li>
+                <li><a href="/#projets" onClick={(e) => handleHomeLinkClick(e, 'projets')}>Projets & Réalisations</a></li>
+                <li><a href="/galerie" onClick={navigateToGallery}>Galerie</a></li>
+                <li><a href="/journal" onClick={(e) => navigateToJournal(null, e)}>Journal</a></li>
+                <li><a href="/#services" onClick={(e) => handleHomeLinkClick(e, 'services')}>Services & Architecture</a></li>
+                <li><a href="/#parcours" onClick={(e) => handleHomeLinkClick(e, 'parcours')}>Expérience & Formation</a></li>
+                <li><a href="/#methode" onClick={(e) => handleHomeLinkClick(e, 'methode')}>Méthode de travail</a></li>
               </ul>
             </div>
 
@@ -1214,7 +1361,7 @@ export default function App() {
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.facebook.com/sewoda.bernard" target="_blank" rel="noopener noreferrer" className="footer-ext-link">
+                  <a href="https://www.facebook.com/sewoda.komla.bernard/" target="_blank" rel="noopener noreferrer" className="footer-ext-link">
                     <span>Facebook</span>
                     <ArrowUpRight size={14} />
                   </a>
