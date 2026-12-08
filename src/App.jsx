@@ -455,17 +455,94 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const SITE_URL = 'https://bernardsewoda.online';
+    const setMeta = (attr, key, value) => {
+      const el = document.querySelector(`meta[${attr}="${key}"]`);
+      if (el && value) el.setAttribute('content', value);
+    };
+
+    let title =
+      'Sewoda Komla Bernard (SKB) | Lead Technique, Chef de Projet & Ingénieur Logiciel — Togo';
+    let description =
+      'Portfolio officiel de Sewoda Komla Bernard (SKB), Lead Technique, Chef de Projet & Ingénieur Logiciel au Togo. CIGUSTA Lomé, GLACE ROYALE (Foire Togo 2000 – CETEF), SAMRE, FlyPoints, ZOO, VOLONTEUNIVERSITY et Microfinance.';
+    let canonical = `${SITE_URL}/`;
+    let ogImage = `${SITE_URL}/images/bernard-executive.jpg`;
+    let ogType = 'website';
+    let articleSchema = null;
+
     if (route.page === 'galerie') {
-      document.title = 'Galerie - Sewoda Komla Bernard (SKB)';
+      title = 'Galerie Terrain & Réalisations — Sewoda Komla Bernard (SKB)';
+      description =
+        'Photos et vidéo des réalisations sur le terrain et au bureau de Sewoda Komla Bernard : déploiements CIGUSTA, GLACE ROYALE (Foire Togo 2000 – CETEF), installations réseau LAN et soutenance FORMATEC.';
+      canonical = `${SITE_URL}/galerie`;
+      ogImage = `${SITE_URL}/images/galerie/glace-royale-stand.jpg`;
     } else if (route.page === 'journal') {
       const article = route.slug
         ? journalArticles.find((a) => a.slug === route.slug)
         : null;
-      document.title = article
-        ? `${article.title} - Journal SKB`
-        : 'Journal - Sewoda Komla Bernard (SKB)';
-    } else {
-      document.title = 'Sewoda Komla Bernard (SKB) - Lead Technique & Ingénieur Logiciel';
+      if (article) {
+        title = `${article.title} — Journal SKB`;
+        description = article.excerpt;
+        canonical = `${SITE_URL}/journal/${article.slug}`;
+        ogImage = `${SITE_URL}${article.cover}`;
+        ogType = 'article';
+        articleSchema = {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: article.title,
+          description: article.excerpt,
+          image: ogImage,
+          url: canonical,
+          inLanguage: 'fr-FR',
+          author: {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/#person`,
+            name: 'Sewoda Komla Bernard',
+          },
+          publisher: {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/#person`,
+            name: 'Sewoda Komla Bernard',
+          },
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': canonical,
+          },
+        };
+      } else {
+        title = 'Journal & Guides Techniques — Sewoda Komla Bernard (SKB)';
+        description =
+          'Carnets de terrain, retours d’expérience et guides pratiques par Sewoda Komla Bernard : POS Restauration (CIGUSTA & GLACE ROYALE), FlyPoints, ZOO, SAMRE, réseaux LAN autonomes et parcours FORMATEC.';
+        canonical = `${SITE_URL}/journal`;
+      }
+    }
+
+    document.title = title;
+    setMeta('name', 'title', title);
+    setMeta('name', 'description', description);
+    setMeta('property', 'og:type', ogType);
+    setMeta('property', 'og:url', canonical);
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:image', ogImage);
+    setMeta('property', 'og:image:secure_url', ogImage);
+    setMeta('name', 'twitter:url', canonical);
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', ogImage);
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonical);
+
+    const existingJsonLd = document.getElementById('dynamic-article-jsonld');
+    if (articleSchema) {
+      const script = existingJsonLd || document.createElement('script');
+      script.id = 'dynamic-article-jsonld';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(articleSchema);
+      if (!existingJsonLd) document.head.appendChild(script);
+    } else if (existingJsonLd) {
+      existingJsonLd.remove();
     }
   }, [route]);
 
