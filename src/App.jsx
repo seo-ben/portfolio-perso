@@ -1,41 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   MessageCircle,
   ArrowUpRight,
   ArrowRight,
-  Shield,
-  Smartphone,
-  Server,
-  CheckCircle2,
   Phone,
   Mail,
   MapPin,
   Menu,
   X,
-  Layers,
-  ChevronRight,
-  ChevronDown,
-  Plane,
-  Briefcase,
-  TrendingUp,
-  CreditCard,
-  GraduationCap,
-  Utensils,
-  Building2,
-  Cpu,
-  Workflow,
-  Sparkles,
-  Code2,
-  ShieldCheck,
-  Terminal,
-  Wifi,
-  Check,
-  Zap,
-  Printer,
-  Clock,
-  Lock,
-  Monitor,
-  Activity
+  ChevronDown
 } from 'lucide-react';
 import './App.css';
 import SkillsCardsSection from './SkillsCardsSection';
@@ -136,27 +109,7 @@ const filterOptions = [
   { id: 'education', label: 'Éducation' }
 ];
 
-// Helper to render project icons matching mockup
-const renderProjectIcon = (iconName) => {
-  switch (iconName) {
-    case 'briefcase':
-      return <Briefcase size={22} />;
-    case 'credit-card':
-      return <CreditCard size={22} />;
-    case 'trending-up':
-      return <TrendingUp size={22} />;
-    case 'smartphone':
-      return <Smartphone size={22} />;
-    case 'graduation-cap':
-      return <GraduationCap size={22} />;
-    case 'utensils':
-      return <Utensils size={22} />;
-    case 'building':
-      return <Building2 size={22} />;
-    default:
-      return <Briefcase size={22} />;
-  }
-};
+const CURRENT_YEAR = new Date().getFullYear();
 
 // Projets data (Section 2 - Exact Mockup Reproduction)
 const caseStudiesData = [
@@ -189,6 +142,7 @@ const caseStudiesData = [
     image: '/images/bernard-coding.jpg',
     flip: true,
     filterTags: ['finance', 'paiement', 'web-mobile'],
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.compagnie.gestion_vols_app',
     details: {
       client: 'Plateforme FlyPoints Travel & Fintech',
       role: 'Lead Architecte & Développeur Backend',
@@ -199,19 +153,20 @@ const caseStudiesData = [
     }
   },
   {
-    id: 'zoo',
+    id: 'zou',
     num: '03',
     icon: 'trending-up',
-    title: 'ZOO – Financement de Projets & Croissance Entrepreneuriale',
+    title: 'ZOU – Financement de Projets & Croissance Entrepreneuriale',
     summary: 'Application collaborative pour connecter les porteurs de projets et les investisseurs.',
     technologies: ['Laravel', 'Flutter', 'React', 'Node.js', 'MongoDB'],
     image: '/images/bernard-architecture.jpg',
     flip: false,
     filterTags: ['finance', 'gestion', 'web-mobile'],
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.revolutech.zou',
     details: {
-      client: 'Plateforme d’Investissement ZOO',
+      client: 'Plateforme d’Investissement ZOU',
       role: 'Tech Lead & Concepteur Logiciel',
-      context: 'ZOO est une plateforme conçue pour donner aux créateurs, entrepreneurs et innovateurs les moyens d’accéder à du financement direct pour leurs projets.',
+      context: 'ZOU est une plateforme conçue pour donner aux créateurs, entrepreneurs et innovateurs les moyens d’accéder à du financement direct pour leurs projets.',
       challenge: 'Assurer la transparence totale des campagnes de financement, la modélisation des paliers d’investissement et le suivi des contributions.',
       solution: 'Modélisation rigoureuse des transactions financières, dashboards d’analyse pour investisseurs et porteurs de projets, et application mobile réactive.',
       impact: 'Création d’un pont direct entre capitaux et projets prometteurs, stimulant l’écosystème entrepreneurial.'
@@ -345,7 +300,7 @@ const experiencesData = [
     role: '+12 Solutions Conçues & Déployées (Multi-Secteurs)',
     tags: ['Laravel', 'Python Django', 'React', 'Flutter', 'PostgreSQL', 'VPS Linux'],
     tasks: [
-      'Direction technique et déploiement de +12 solutions : Écoles, BTP, Restauration (CIGUSTA), Universités, RH & Emploi (SAMRE), Billets d’avion (FlyPoints), Investissement (ZOO) et Microfinance.',
+      'Direction technique et déploiement de +12 solutions : Écoles, BTP, Restauration (CIGUSTA), Universités, RH & Emploi (SAMRE), Billets d’avion (FlyPoints), Investissement (ZOU) et Microfinance.',
       'Conception d’architectures backend modulaires et administration de serveurs VPS haute disponibilité.'
     ]
   },
@@ -443,8 +398,62 @@ export default function App() {
   const currentPage = route.page;
   const [activeFilter, setActiveFilter] = useState('tous');
   const [selectedCase, setSelectedCase] = useState(null);
+  const caseDialogRef = useRef(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    const dialog = caseDialogRef.current;
+    if (!dialog) return;
+    if (selectedCase && !dialog.open) {
+      dialog.showModal();
+    } else if (!selectedCase && dialog.open) {
+      dialog.close();
+    }
+  }, [selectedCase]);
+
+  useEffect(() => {
+    const dialog = caseDialogRef.current;
+    if (!dialog) return;
+
+    const handleClose = () => {
+      dialog.returnValue = '';
+      setSelectedCase(null);
+    };
+    dialog.addEventListener('close', handleClose);
+
+    let cleanupFallback = null;
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e) => {
+        const rect = dialog.getBoundingClientRect();
+        return (
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom
+        );
+      };
+      let pressedOutside = false;
+      const onPointerDown = (e) => {
+        pressedOutside = isOutside(e);
+      };
+      const onPointerUp = (e) => {
+        if (pressedOutside && isOutside(e)) dialog.close();
+        pressedOutside = false;
+      };
+      dialog.addEventListener('pointerdown', onPointerDown);
+      dialog.addEventListener('pointerup', onPointerUp);
+      cleanupFallback = () => {
+        dialog.removeEventListener('pointerdown', onPointerDown);
+        dialog.removeEventListener('pointerup', onPointerUp);
+      };
+    }
+
+    return () => {
+      dialog.removeEventListener('close', handleClose);
+      if (cleanupFallback) cleanupFallback();
+    };
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -464,7 +473,7 @@ export default function App() {
     let title =
       'Sewoda Komla Bernard (SKB) | Lead Technique, Chef de Projet & Ingénieur Logiciel — Togo';
     let description =
-      'Portfolio officiel de Sewoda Komla Bernard (SKB), Lead Technique, Chef de Projet & Ingénieur Logiciel au Togo. CIGUSTA Lomé, GLACE ROYALE (Foire Togo 2000 – CETEF), SAMRE, FlyPoints, ZOO, VOLONTEUNIVERSITY et Microfinance.';
+      'Portfolio officiel de Sewoda Komla Bernard (SKB), Lead Technique, Chef de Projet & Ingénieur Logiciel au Togo. CIGUSTA Lomé, GLACE ROYALE (Foire Togo 2000 – CETEF), SAMRE, FlyPoints, ZOU, VOLONTEUNIVERSITY et Microfinance.';
     let canonical = `${SITE_URL}/`;
     let ogImage = `${SITE_URL}/images/bernard-executive.jpg`;
     let ogType = 'website';
@@ -512,7 +521,7 @@ export default function App() {
       } else {
         title = 'Journal & Guides Techniques — Sewoda Komla Bernard (SKB)';
         description =
-          'Carnets de terrain, retours d’expérience et guides pratiques par Sewoda Komla Bernard : POS Restauration (CIGUSTA & GLACE ROYALE), FlyPoints, ZOO, SAMRE, réseaux LAN autonomes et parcours FORMATEC.';
+          'Carnets de terrain, retours d’expérience et guides pratiques par Sewoda Komla Bernard : POS Restauration (CIGUSTA & GLACE ROYALE), FlyPoints, ZOU, SAMRE, réseaux LAN autonomes et parcours FORMATEC.';
         canonical = `${SITE_URL}/journal`;
       }
     }
@@ -697,7 +706,7 @@ export default function App() {
                       onClick={(e) => handleHomeLinkClick(e, 'projets')}
                     >
                       <span className="dropdown-link-title">Projets Phares</span>
-                      <span className="dropdown-link-sub">SAMRE, FlyPoints, ZOO, CIGUSTA (+12 solutions)</span>
+                      <span className="dropdown-link-sub">SAMRE, FlyPoints, ZOU, CIGUSTA (+12 solutions)</span>
                     </a>
                     <a
                       href="/#parcours"
@@ -797,7 +806,7 @@ export default function App() {
                     restauration & glacier (concepteur du logiciel de gestion et caisse POS pour <strong>CIGUSTA Lomé Togo</strong> et <strong>GLACE ROYALE</strong> à la <strong>Foire Togo 2000 – CETEF</strong> avec <strong>TIGHANEKOUBE Richard</strong>),
                     plateformes RH & emploi (<strong>SAMRE</strong> au Togo et à l'international),
                     billetterie aérienne (<strong>FlyPoints</strong> pour régler ses billets d’avion sans stress),
-                    financement de projets & investissement (<strong>ZOO</strong>),
+                    financement de projets & investissement (<strong>ZOU</strong>),
                     écoles et universités (<strong>VOLONTEUNIVERSITY</strong>), BTP & chantiers, et microfinance (suite complète : portail web d'administration, application mobile de caisse sous <strong>Flutter</strong> et application mobile terrain de collecte des tontines sous <strong>React Native</strong>).
                     Spécialiste <strong>Laravel, Python, Django, React, TypeScript et Flutter</strong>, j’accompagne les organisations
                     de l'idée à la production.
@@ -825,14 +834,17 @@ export default function App() {
                 {/* Right Column: Bernard's Cutout Image without background, enlarged */}
                 <div className="hero-image-wrapper">
                   <div className="hero-cutout-container">
-                    <img
-                      src="/images/bernard-hero-cutout.png"
-                      onError={(e) => { e.target.src = '/images/bernard-hero-mizko.jpg'; }}
-                      alt="Sewoda Komla Bernard - Développeur Full-Stack et Lead Technique à Lomé"
-                      className="hero-cutout-img"
-                      fetchPriority="high"
-                      loading="eager"
-                    />
+                    <picture>
+                      <source srcSet="/images/bernard-hero-cutout.webp" type="image/webp" />
+                      <img
+                        src="/images/bernard-hero-cutout.png"
+                        onError={(e) => { e.target.src = '/images/bernard-hero-mizko.jpg'; }}
+                        alt="Sewoda Komla Bernard - Développeur Full-Stack et Lead Technique au Togo"
+                        className="hero-cutout-img"
+                        fetchPriority="high"
+                        loading="eager"
+                      />
+                    </picture>
                   </div>
                 </div>
 
@@ -903,13 +915,27 @@ export default function App() {
                                     <span key={i} className="timeline-tag-pill">{tech}</span>
                                   ))}
                                 </div>
-                                <button
-                                  className="timeline-action-link"
-                                  onClick={() => setSelectedCase(item)}
-                                >
-                                  <span>Voir les détails du projet</span>
-                                  <ArrowRight size={16} />
-                                </button>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+                                  <button
+                                    className="timeline-action-link"
+                                    onClick={() => setSelectedCase(item)}
+                                  >
+                                    <span>Voir les détails du projet</span>
+                                    <ArrowRight size={16} />
+                                  </button>
+                                  {item.playStoreUrl && (
+                                    <a
+                                      href={item.playStoreUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="timeline-action-link"
+                                      style={{ color: '#0056d2' }}
+                                    >
+                                      <span>Google Play</span>
+                                      <ArrowUpRight size={16} />
+                                    </a>
+                                  )}
+                                </div>
                               </div>
                             ) : (
                               <div className="timeline-card-media" onClick={() => setSelectedCase(item)}>
@@ -947,13 +973,27 @@ export default function App() {
                                     <span key={i} className="timeline-tag-pill">{tech}</span>
                                   ))}
                                 </div>
-                                <button
-                                  className="timeline-action-link"
-                                  onClick={() => setSelectedCase(item)}
-                                >
-                                  <span>Voir les détails du projet</span>
-                                  <ArrowRight size={16} />
-                                </button>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+                                  <button
+                                    className="timeline-action-link"
+                                    onClick={() => setSelectedCase(item)}
+                                  >
+                                    <span>Voir les détails du projet</span>
+                                    <ArrowRight size={16} />
+                                  </button>
+                                  {item.playStoreUrl && (
+                                    <a
+                                      href={item.playStoreUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="timeline-action-link"
+                                      style={{ color: '#0056d2' }}
+                                    >
+                                      <span>Google Play</span>
+                                      <ArrowUpRight size={16} />
+                                    </a>
+                                  )}
+                                </div>
                               </div>
                             ) : (
                               <div className="timeline-card-media" onClick={() => setSelectedCase(item)}>
@@ -1016,42 +1056,53 @@ export default function App() {
             </div>
           </section>
 
-          {/* Modal de détail d'architecture */}
-          {selectedCase && (
-            <div className="modal-overlay" onClick={() => setSelectedCase(null)}>
-              <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+          {/* Modal de détail d'architecture (native <dialog>) */}
+          <dialog
+            ref={caseDialogRef}
+            className="case-modal-dialog"
+            closedby="any"
+            aria-labelledby="case-modal-title"
+          >
+            {selectedCase && (
+              <div className="modal-content">
                 <div className="modal-header">
                   <div>
-                    <h3 style={{ fontSize: '1.6rem', margin: 0 }}>{selectedCase.title}</h3>
+                    <h1 id="case-modal-title" style={{ fontSize: '1.6rem', margin: 0 }}>{selectedCase.title}</h1>
                     <p style={{ color: '#6b7280', fontSize: '0.9rem', marginTop: '4px' }}>{selectedCase.details.role} • {selectedCase.details.client}</p>
                   </div>
-                  <button className="modal-close-btn" onClick={() => setSelectedCase(null)}>
+                  <button
+                    type="button"
+                    className="modal-close-btn"
+                    onClick={() => setSelectedCase(null)}
+                    aria-label="Fermer la fenêtre"
+                    autoFocus
+                  >
                     <X size={20} />
                   </button>
                 </div>
 
                 <div className="modal-body">
                   <div>
-                    <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>Le Contexte & L’Objectif</h4>
+                    <h2 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>Le Contexte & L’Objectif</h2>
                     <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.context}</p>
                   </div>
 
                   <div>
-                    <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>Le Défi Technique</h4>
+                    <h2 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>Le Défi Technique</h2>
                     <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.challenge}</p>
                   </div>
 
                   <div>
-                    <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>L’Architecture & La Solution Mise en Place</h4>
+                    <h2 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#111827' }}>L’Architecture & La Solution Mise en Place</h2>
                     <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.solution}</p>
                   </div>
 
                   <div>
-                    <h4 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#059669' }}>Résultat & Valeur Livrée</h4>
+                    <h2 style={{ fontSize: '1.1rem', marginBottom: '6px', color: '#059669' }}>Résultat & Valeur Livrée</h2>
                     <p style={{ color: '#4b5563', lineHeight: 1.6 }}>{selectedCase.details.impact}</p>
                   </div>
 
-                  <div style={{ paddingTop: '10px' }}>
+                  <div style={{ paddingTop: '10px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                     <a
                       href={getWhatsAppUrl(`Bonjour Bernard, j'aimerais échanger avec vous au sujet du projet ${selectedCase.title}`)}
                       target="_blank"
@@ -1062,11 +1113,23 @@ export default function App() {
                       <MessageCircle size={18} />
                       <span>Échanger sur ce type de projet</span>
                     </a>
+                    {selectedCase.playStoreUrl && (
+                      <a
+                        href={selectedCase.playStoreUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                        style={{ width: 'fit-content' }}
+                      >
+                        <span>Voir sur Google Play</span>
+                        <ArrowUpRight size={18} />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </dialog>
 
           {/* ===================================================================
             3. COMPÉTENCES TECHNIQUES & STACK LOGICIEL (CARTES MODERNES)
@@ -1251,7 +1314,7 @@ export default function App() {
             <div className="footer-cta-text">
               <h2 className="footer-cta-title">Démarrons votre projet ensemble</h2>
               <p className="footer-cta-subtitle">
-                Vous avez un projet d’application web, mobile ou de système d'entreprise (comme SAMRE, FlyPoints, ZOO ou CIGUSTA) ? Discutons-en dès aujourd’hui. Je réponds rapidement sur WhatsApp ou par e-mail.
+                Vous avez un projet d’application web, mobile ou de système d'entreprise (comme SAMRE, FlyPoints, ZOU ou CIGUSTA) ? Discutons-en dès aujourd’hui. Je réponds rapidement sur WhatsApp ou par e-mail.
               </p>
             </div>
             <div className="footer-cta-actions">
@@ -1451,7 +1514,7 @@ export default function App() {
           {/* Barre inférieure de copyright */}
           <div className="footer-bottom-bar">
             <p className="footer-copyright-text">
-              © {new Date().getFullYear()} <strong>Sewoda Komla Bernard (SKB)</strong>. Développeur Full-Stack & Lead Technique à Lomé, Togo.
+              © {CURRENT_YEAR} <strong>Sewoda Komla Bernard (SKB)</strong>. Développeur Full-Stack & Lead Technique au Togo.
             </p>
             <p className="footer-tech-note">
               Conçu avec rigueur · Architecture propre & Sécurité native

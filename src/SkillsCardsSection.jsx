@@ -207,7 +207,7 @@ const stackedCategories = [
         subtitle: 'BASE DOCUMENTAIRE FLEXIBLE',
         title: 'MongoDB & NoSQL',
         tags: ['Stockage JSON', 'Pipelines Agrégation', 'Flexibilité'],
-        status: 'Données ZOO Invest',
+        status: 'Données ZOU Invest',
         metric: 'Flexibilité Schéma & Agrégation',
         colorTheme: 'green',
         decorType: 'wave',
@@ -288,9 +288,9 @@ const stackedCategories = [
         icon: <Plane size={22} />
       },
       {
-        id: 'zoo',
+        id: 'zou',
         subtitle: 'FINANCEMENT DE PROJETS',
-        title: 'Plateforme d’Investissement ZOO',
+        title: 'Plateforme d’Investissement ZOU',
         tags: ['Financement Projets', 'Modélisation Financière', 'Dashboards'],
         status: 'Porteurs & Investisseurs',
         metric: 'Mise en Relation Sécurisée',

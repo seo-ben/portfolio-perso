@@ -20,7 +20,7 @@ export const journalArticles = [
     readTime: '5 min',
     title: 'Mon histoire : de la chimie à Lead Technique, comment l’informatique est devenue ma vocation',
     excerpt:
-      'Du dépannage de téléphones au lycée à la chimie à l’Université de Lomé, puis à FORMATEC et au pilotage de plateformes comme SAMRE, FlyPoints et ZOO : retour sur mon parcours et ma vision.',
+      'Du dépannage de téléphones au lycée à la chimie à l’Université de Lomé, puis à FORMATEC et au pilotage de plateformes comme SAMRE, FlyPoints et ZOU : retour sur mon parcours et ma vision.',
     cover: '/images/bernard-executive.jpg',
     coverPosition: 'center 20%',
     inlinePhotos: [
@@ -74,8 +74,8 @@ export const journalArticles = [
       {
         heading: 'Aujourd’hui chez SAMRE : superviser, transmettre et bâtir',
         paragraphs: [
-          'Aujourd’hui, au sein de SAMRE, je travaille et supervise plusieurs systèmes d’envergure : la plateforme SAMRE elle-même (stages, emplois et événements), FlyPoints pour le paiement sécurisé de billets d’avion en ligne, ainsi que ZOO pour le financement de projets.',
-          'FlyPoints et ZOO ont notamment été développés avec des stagiaires que j’ai encadrés de près, en gardant un œil exigeant sur l’architecture et la qualité de bout en bout, en étroite collaboration avec le responsable du département, M. Laurent Manwaba, consultant en révolution informatique. D’autres projets ambitieux sont déjà en préparation.',
+          'Aujourd’hui, au sein de SAMRE, je travaille et supervise plusieurs systèmes d’envergure : la plateforme SAMRE elle-même (stages, emplois et événements), FlyPoints pour le paiement sécurisé de billets d’avion en ligne, ainsi que ZOU pour le financement de projets.',
+          'FlyPoints et ZOU ont notamment été développés avec des stagiaires que j’ai encadrés de près, en gardant un œil exigeant sur l’architecture et la qualité de bout en bout, en étroite collaboration avec le responsable du département, M. Laurent Manwaba, consultant en révolution informatique. D’autres projets ambitieux sont déjà en préparation.',
         ],
       },
     ],
@@ -224,22 +224,26 @@ export const journalArticles = [
     ],
     callout:
       'Conseil pratique : réservez toujours votre billet à l’avance via l’application FlyPoints afin de profiter des meilleurs tarifs tout en étalant sereinement vos paiements.',
+    appLink: {
+      label: 'Ouvrir FlyPoints sur Google Play',
+      url: 'https://play.google.com/store/apps/details?id=com.compagnie.gestion_vols_app',
+    },
     whatsappPrompt:
       "Bonjour Bernard, j'aimerais en savoir plus sur FlyPoints et son fonctionnement.",
   },
   {
-    slug: 'obtenir-financement-projet-facilement-avec-zoo',
+    slug: 'obtenir-financement-projet-facilement-avec-zou',
     category: 'produits',
     categoryLabel: 'Produits & Guides',
     date: '2025',
     readTime: '4 min',
-    title: 'Comment obtenir facilement un financement pour ses projets avec ZOO sans des mois de démarches',
+    title: 'Comment obtenir facilement un financement pour ses projets avec ZOU sans des mois de démarches',
     excerpt:
-      'Fini les dossiers interminables qui dorment dans les tiroirs : comment ZOO connecte directement les porteurs de projets sérieux aux investisseurs en toute transparence.',
+      'Fini les dossiers interminables qui dorment dans les tiroirs : comment ZOU connecte directement les porteurs de projets sérieux aux investisseurs en toute transparence.',
     cover: '/images/bernard-architecture.jpg',
     coverPosition: 'center 25%',
     lead:
-      'En Afrique et particulièrement au Togo, de nombreux entrepreneurs disposent d’idées solides et rentables, mais perdent plusieurs mois dans des démarches administratives lourdes sans jamais obtenir de réponse claire. C’est exactement le problème que résout la plateforme ZOO.',
+      'En Afrique et particulièrement au Togo, de nombreux entrepreneurs disposent d’idées solides et rentables, mais perdent plusieurs mois dans des démarches administratives lourdes sans jamais obtenir de réponse claire. C’est exactement le problème que résout la plateforme ZOU.',
     sections: [
       {
         heading: 'Pourquoi les démarches classiques prennent trop de temps',
@@ -248,9 +252,9 @@ export const journalArticles = [
         ],
       },
       {
-        heading: 'La méthode ZOO : structurer, publier et convaincre rapidement',
+        heading: 'La méthode ZOU : structurer, publier et convaincre rapidement',
         paragraphs: [
-          'ZOO réunit sur un même espace numérique les entrepreneurs ambitieux et des investisseurs qui recherchent activement des projets clairs et bien présentés.',
+          'ZOU réunit sur un même espace numérique les entrepreneurs ambitieux et des investisseurs qui recherchent activement des projets clairs et bien présentés.',
         ],
         bullets: [
           'Présentation guidée du projet : besoin, budget, paliers de financement et impact attendu.',
@@ -259,16 +263,20 @@ export const journalArticles = [
         ],
       },
       {
-        heading: 'Comment maximiser vos chances d’être financé sur ZOO',
+        heading: 'Comment maximiser vos chances d’être financé sur ZOU',
         paragraphs: [
           'Soignez la clarté de votre besoin financier, découpez votre projet en étapes vérifiables et partagez régulièrement des preuves d’avancement. La transparence est le premier facteur de confiance pour les investisseurs.',
         ],
       },
     ],
     callout:
-      'Avec ZOO, vous passez de plusieurs mois de démarches incertaines à une mise en relation directe, structurée et traçable avec des partenaires prêts à soutenir votre croissance.',
+      'Avec ZOU, vous passez de plusieurs mois de démarches incertaines à une mise en relation directe, structurée et traçable avec des partenaires prêts à soutenir votre croissance.',
+    appLink: {
+      label: 'Ouvrir ZOU sur Google Play',
+      url: 'https://play.google.com/store/apps/details?id=com.revolutech.zou',
+    },
     whatsappPrompt:
-      "Bonjour Bernard, j'ai lu votre article sur ZOO et je veux en discuter avec vous.",
+      "Bonjour Bernard, j'ai lu votre article sur ZOU et je veux en discuter avec vous.",
   },
   {
     slug: 'samre-stages-emplois-evenements-togo-international',

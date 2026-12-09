@@ -9,7 +9,11 @@ import {
   MessageCircle,
   BookOpen,
   List,
-  X
+  X,
+  Share2,
+  Link2,
+  Check,
+  ExternalLink
 } from 'lucide-react';
 import { JOURNAL_CATEGORIES, journalArticles } from './data/journalData';
 import './JournalPage.css';
@@ -22,6 +26,26 @@ export default function JournalPage({
 }) {
   const [activeCategory, setActiveCategory] = useState('tous');
   const [searchQuery, setSearchQuery] = useState('');
+  const [copiedSlug, setCopiedSlug] = useState(null);
+
+  const handleCopyLink = async (slug) => {
+    const shareUrl = `https://bernardsewoda.online/journal/${slug}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedSlug(slug);
+      setTimeout(() => setCopiedSlug(null), 2500);
+    } catch {
+      // Fallback for older browsers
+      const input = document.createElement('input');
+      input.value = shareUrl;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      setCopiedSlug(slug);
+      setTimeout(() => setCopiedSlug(null), 2500);
+    }
+  };
 
   const currentArticle = useMemo(() => {
     if (!articleSlug) return null;
@@ -202,6 +226,18 @@ export default function JournalPage({
                   <div className="cs-takeaway-box">
                     <span className="cs-takeaway-label">À retenir</span>
                     <p>{currentArticle.callout}</p>
+                    {currentArticle.appLink && (
+                      <a
+                        href={currentArticle.appLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cs-primary-btn"
+                        style={{ width: 'fit-content', marginTop: '14px' }}
+                      >
+                        <span>{currentArticle.appLink.label}</span>
+                        <ExternalLink size={15} />
+                      </a>
+                    )}
                   </div>
                 )}
 
@@ -234,6 +270,64 @@ export default function JournalPage({
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="cs-share-card">
+                  <div className="cs-toc-header">
+                    <Share2 size={16} />
+                    <span>Partager cet article</span>
+                  </div>
+                  <div className="cs-share-actions">
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(
+                        `${currentArticle.title} — https://bernardsewoda.online/journal/${currentArticle.slug}`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cs-share-btn share-wa"
+                    >
+                      WhatsApp
+                    </a>
+                    <a
+                      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+                        `https://bernardsewoda.online/journal/${currentArticle.slug}`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cs-share-btn share-li"
+                    >
+                      LinkedIn
+                    </a>
+                    <a
+                      href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                        `https://bernardsewoda.online/journal/${currentArticle.slug}`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cs-share-btn share-fb"
+                    >
+                      Facebook
+                    </a>
+                    <button
+                      type="button"
+                      className={`cs-share-btn share-copy ${
+                        copiedSlug === currentArticle.slug ? 'copied' : ''
+                      }`}
+                      onClick={() => handleCopyLink(currentArticle.slug)}
+                    >
+                      {copiedSlug === currentArticle.slug ? (
+                        <>
+                          <Check size={14} />
+                          <span>Lien copié</span>
+                        </>
+                      ) : (
+                        <>
+                          <Link2 size={14} />
+                          <span>Copier le lien</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 <div className="cs-sidebar-cta">
@@ -288,7 +382,7 @@ export default function JournalPage({
                 Retours de terrain, guides &amp; solutions concrètes
               </h1>
               <p className="cs-hero-subtitle">
-                Découvrez mes déploiements sur le terrain, mes architectures sans coupure et des guides pratiques autour de nos solutions (CIGUSTA, GLACE ROYALE, FlyPoints, ZOO, SAMRE).
+                Découvrez mes déploiements sur le terrain, mes architectures sans coupure et des guides pratiques autour de nos solutions (CIGUSTA, GLACE ROYALE, FlyPoints, ZOU, SAMRE).
               </p>
             </div>
 
@@ -298,7 +392,7 @@ export default function JournalPage({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Rechercher un sujet (FlyPoints, ZOO, POS, SAMRE...)"
+                placeholder="Rechercher un sujet (FlyPoints, ZOU, POS, SAMRE...)"
                 aria-label="Rechercher dans le journal"
                 className="cs-search-input"
               />

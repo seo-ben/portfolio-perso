@@ -572,6 +572,52 @@
   border-left-color: var(--cs-blue);
 }
 
+.cs-share-card {
+  background: #ffffff;
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.cs-share-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cs-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cs-border);
+  background: var(--cs-bg-tint);
+  color: var(--cs-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.cs-share-btn:hover {
+  border-color: var(--cs-blue);
+  color: var(--cs-blue);
+  background: var(--cs-blue-soft);
+}
+
+.cs-share-btn.share-wa:hover {
+  border-color: #16a34a;
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.cs-share-btn.share-copy.copied {
+  border-color: #16a34a;
+  color: #15803d;
+  background: #f0fdf4;
+}
+
 .cs-sidebar-cta {
   background: var(--cs-bg-tint);
   border: 1px solid var(--cs-border);
